@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopZone - Electronics Collection</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f4f6f9;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: #f0ecec;
+      border-right: 1px solid #876767;
+      padding: 10px;
+      height: 100vh;
+      position: fixed;
+      overflow-y: auto;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    .accordion {
+      list-style: none;
+      padding: 0;
+    }
+
+    .accordion li {
+      margin-bottom: 10px;
+      border: 1px solid #111010;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .accordion li:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .accordion label {
+      display: block;
+      padding: 12px;
+      background: #e4dfdf;
+      color: #0e0e0e;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s ease;
+      border-radius: 8px;
+    }
+
+    .accordion label:hover {
+      background: #7298dc;
+    }
+
+    .accordion input {
+      display: none;
+    }
+
+    .accordion .content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      background: #e6e3e3;
+    }
+
+    .accordion input:checked ~ .content {
+      max-height: 200px;
+    }
+
+    .accordion .content a {
+      display: block;
+      padding: 10px 15px;
+      font-size: 14px;
+      color: #0e0e0e;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .accordion .content a:hover {
+      background: #bc97c1;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 280px;
+      padding: 20px;
+      flex: 1;
+    }
+
+    .main-content h1 {
+      margin-bottom: 20px;
+      color: #222;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: #ede9e9;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product p {
+      margin: 10px 0 5px;
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #388e3c;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #777;
+      margin-left: 8px;
+      font-size: 13px;
+    }
+
+    .discount {
+      color: #d32f2f;
+      margin-left: 8px;
+      font-size: 13px;
+    }
+
+    .rating {
+      background: #388e3c;
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Categories</h2>
+    <ul class="accordion">
+      <li>
+        <input type="checkbox" id="mobiles">
+        <label for="mobiles">📱 Mobiles</label>
+        <div class="content">
+          <a onclick="filterProducts('android')">Android Phones</a>
+          <a onclick="filterProducts('iphone')">iPhones</a>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="laptops">
+        <label for="laptops">💻 Laptops</label>
+        <div class="content">
+          <a onclick="filterProducts('gaming')">Gaming Laptops</a>
+          <a onclick="filterProducts('business')">Business Laptops</a>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="audio">
+        <label for="audio">🎧 Audio</label>
+        <div class="content">
+          <a onclick="filterProducts('headphones')">Headphones</a>
+          <a onclick="filterProducts('earbuds')">Earbuds</a>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="tv">
+        <label for="tv">📺 Televisions</label>
+        <div class="content">
+          <a onclick="filterProducts('smarttv')">Smart TVs</a>
+          <a onclick="filterProducts('4ktv')">4K TVs</a>
+        </div>
+      </li>
+      <li>
+        <label style="background:#444;cursor:pointer;color:#fff" onclick="showAll()">📦 Show All</label>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <h1>Electronics Collection</h1>
+    <div class="product-grid">
+
+      <!-- Mobiles -->
+      <div class="product android">
+        <img src="/Assets/samsung.jpg" alt="Android Phone 1">
+        <p>Samsung Fold</p>
+        <span class="price">₹200,999</span>
+        <span class="old-price">₹250,999</span>
+        <span class="discount">17% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product android">
+        <img src="/Assets/samsung2.jpg" alt="Android Phone 1">
+        <p>Samsung Galaxy S25</p>
+        <span class="price">₹149,999</span>
+        <span class="old-price">₹59,999</span>
+        <span class="discount">17% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product android">
+        <img src="/Assets/Gpixel.jpg" alt="Android Phone 1">
+        <p>Google Pixel</p>
+        <span class="price">₹49,999</span>
+        <span class="old-price">₹60,999</span>
+        <span class="discount">17% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product android">
+        <img src="/Assets/oppo.jpg" alt="Android Phone 1">
+        <p>Samsung Galaxy S21</p>
+        <span class="price">₹39,999</span>
+        <span class="old-price">₹59,999</span>
+        <span class="discount">17% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product iphone">
+        <img src="/Assets/iphone1.jpg" alt="iPhone 1">
+        <p>iPhone 14</p>
+        <span class="price">₹74,999</span>
+        <span class="old-price">₹79,999</span>
+        <span class="discount">6% off</span>
+        <div class="rating">4.7 ★</div>
+      </div>
+      <div class="product iphone">
+        <img src="/Assets/iphone2.jpg" alt="iPhone 1">
+        <p>iPhone 13</p>
+        <span class="price">₹74,999</span>
+        <span class="old-price">₹79,999</span>
+        <span class="discount">6% off</span>
+        <div class="rating">4.7 ★</div>
+      </div>
+      <div class="product iphone">
+        <img src="/Assets/iphone3.jpg" alt="iPhone 1">
+        <p>iPhone 14pro</p>
+        <span class="price">₹74,999</span>
+        <span class="old-price">₹79,999</span>
+        <span class="discount">6% off</span>
+        <div class="rating">4.7 ★</div>
+      </div>
+      <div class="product iphone">
+        <img src="/Assets/iphone1.jpg" alt="iPhone 1">
+        <p>iPhone 14pro max</p>
+        <span class="price">₹74,999</span>
+        <span class="old-price">₹79,999</span>
+        <span class="discount">6% off</span>
+        <div class="rating">4.7 ★</div>
+      </div>
+
+      <!-- Laptops -->
+      <div class="product gaming">
+        <img src="/Assets/Asus1.jpg" alt="Gaming Laptop 1">
+        <p>Asus ROG Gaming Laptop</p>
+        <span class="price">₹89,999</span>
+        <span class="old-price">₹99,999</span>
+        <span class="discount">10% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+      <div class="product gaming">
+        <img src="/Assets/itel.jpg" alt="Gaming Laptop 1">
+        <p>itel Laptop</p>
+        <span class="price">₹89,999</span>
+        <span class="old-price">₹99,999</span>
+        <span class="discount">10% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+      <div class="product business">
+        <img src="/Assets/mac1.jpg" alt="Business Laptop 1">
+        <p>Mac Pro</p>
+        <span class="price">₹59,999</span>
+        <span class="old-price">₹69,999</span>
+        <span class="discount">14% off</span>
+        <div class="rating">4.4 ★</div>
+      </div>
+
+      <!-- Audio -->
+      <div class="product headphones">  
+        <img src="/Assets/headset1.jpg" alt="Headphone 1">
+        <p>Sony Noise Cancelling Headphones</p>
+        <span class="price">₹9,999</span>
+        <span class="old-price">₹12,999</span>
+        <span class="discount">23% off</span>
+        <div class="rating">4.8 ★</div>
+      </div>
+      <div class="product headphones">
+        <img src="/Assets/headset2.jpg" alt="Headphone 1">
+        <p>Sony Noise Cancelling Headphones</p>
+        <span class="price">₹399</span>
+        <span class="old-price">499</span>
+        <span class="discount">23% off</span>
+        <div class="rating">4.8 ★</div>
+      </div>
+      <div class="product earbuds">
+        <img src="/Assets/earbud1.jpg" alt="Earbuds">
+        <p>Boat Airdopes 441</p>
+        <span class="price">₹1,999</span>
+        <span class="old-price">₹3,499</span>
+        <span class="discount">43% off</span>
+        <div class="rating">4.3 ★</div>
+      </div>
+      <div class="product earbuds">
+        <img src="/Assets/earbud2.jpg" alt="Earbuds">
+        <p>Boat Airdopes 441</p>
+        <span class="price">₹1,999</span>
+        <span class="old-price">₹3,499</span>
+        <span class="discount">43% off</span>
+        <div class="rating">4.3 ★</div>
+      </div>
+
+      <!-- TVs -->
+      <div class="product smarttv">
+        <img src="/Assets/tv1.jpg" alt="Smart TV 1">
+        <p>Samsung 55" Smart TV</p>
+        <span class="price">₹44,999</span>
+        <span class="old-price">₹54,999</span>
+        <span class="discount">18% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+      <div class="product smarttv">
+        <img src="/Assets/tv2.jpg" alt="Smart TV 1">
+        <p>Sony 61" Smart TV</p>
+        <span class="price">₹44,999</span>
+        <span class="old-price">₹54,999</span>
+        <span class="discount">18% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+      <div class="product 4ktv">
+        <img src="/Assets/mactv1.jpg" alt="4K TV 1">
+        <p>LG 65" 4K UHD TV</p>
+        <span class="price">₹184,999</span>
+        <span class="old-price">₹199,999</span>
+        <span class="discount">15% off</span>
+        <div class="rating">4.7 ★</div>
+      </div>
+      <div class="product 4ktv">
+        <img src="/Assets/mactv2.jpg" alt="4K TV 1">
+        <p>Mac 65" 4K UHD TV</p>
+        <span class="price">₹84,999</span>
+        <span class="old-price">₹99,999</span>
+        <span class="discount">15% off</span>
+        <div class="rating">4.7 ★</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function filterProducts(category) {
+      let products = document.querySelectorAll('.product');
+      products.forEach(product => {
+        if (product.classList.contains(category)) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    }
+    function showAll() {
+      let products = document.querySelectorAll('.product');
+      products.forEach(product => product.style.display = "block");
+    }
+  </script>
+
+</body>
+</html>

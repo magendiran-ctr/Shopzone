@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopZone - Men's Collection</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f4f6f9;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: #f0ecec;
+      border-right: 1px solid #876767;
+      padding: 10px;
+      height: 100vh;
+      position: fixed;
+      overflow-y: auto;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    .accordion {
+      list-style: none;
+      padding: 0;
+    }
+
+    .accordion li {
+      margin-bottom: 10px;
+      border: 1px solid #111010;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .accordion li:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .accordion label {
+      display: block;
+      padding: 12px;
+      background: #e4dfdf;
+      color: #0e0e0e;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s ease;
+      border-radius: 8px;
+    }
+
+    .accordion label:hover {
+      background: #7298dc;
+    }
+
+    .accordion input {
+      display: none;
+    }
+
+    .accordion .content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      background: #e6e3e3;
+    }
+
+    .accordion input:checked ~ .content {
+      max-height: 200px;
+    }
+
+    .accordion .content a {
+      display: block;
+      padding: 10px 15px;
+      font-size: 14px;
+      color: #0e0e0e;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .accordion .content a:hover {
+      background: #bc97c1;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 280px;
+      padding: 20px;
+      flex: 1;
+    }
+
+    .main-content h1 {
+      margin-bottom: 20px;
+      color: #222;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: #ede9e9;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product p {
+      margin: 10px 0 5px;
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #388e3c;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #777;
+      margin-left: 8px;
+      font-size: 13px;
+    }
+
+    .discount {
+      color: #d32f2f;
+      margin-left: 8px;
+      font-size: 13px;
+    }
+
+    .rating {
+      background: #388e3c;
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Categories</h2>
+    <ul class="accordion">
+      <li>
+        <input type="checkbox" id="shirts">
+        <label for="shirts">👔 Shirts</label>
+        <div class="content">
+          <a onclick="filterProducts('casual')">Casual Shirts</a>
+          <a onclick="filterProducts('formal')">Formal Shirts</a>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="pants">
+        <label for="pants">👖 Pants</label>
+        <div class="content">
+          <a onclick="filterProducts('jeans')">Jeans</a>
+          <a onclick="filterProducts('chinos')">Chinos</a>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="shoes">
+        <label for="shoes">👟 Shoes</label>
+        <div class="content">
+          <a onclick="filterProducts('sports')">Sports Shoes</a>
+          <a onclick="filterProducts('casualshoes')">Casual Shoes</a>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="others">
+        <label for="others">🧥 More</label>
+        <div class="content">
+          <a onclick="filterProducts('tshirts')">T-Shirts</a>
+          <a onclick="filterProducts('trousers')">Trousers</a>
+          <a onclick="filterProducts('inners')">Inners</a>
+        </div>
+      </li>
+      <li>
+        <label style="background:#444;cursor:pointer;color:#fff" onclick="showAll()">📦 Show All</label>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <h1>Men's Fashion Collection</h1>
+    <div class="product-grid">
+
+      <!-- Casual Shirts -->
+      <div class="product casual">
+        <img src="/Assets/Casual1.jpg" alt="Casual Shirt 1">
+        <p>Casual Shirt</p>
+        <span class="price">₹799</span>
+        <span class="old-price">₹999</span>
+        <span class="discount">20% off</span>
+        <div class="rating">4.3 ★</div>
+      </div>
+      <div class="product casual">
+        <img src="/Assets/casual2.jpg" alt="Casual Shirt 2">
+        <p>Casual Shirt</p>
+        <span class="price">₹899</span>
+        <span class="old-price">₹1,199</span>
+        <span class="discount">25% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product casual">
+        <img src="/Assets/casual3.jpg" alt="Casual Shirt 2">
+        <p>Casual Shirt</p>
+        <span class="price">₹899</span>
+        <span class="old-price">₹1,199</span>
+        <span class="discount">25% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product casual">
+        <img src="/Assets/casual4.jpg" alt="Casual Shirt 2">
+        <p>Casual Shirt</p>
+        <span class="price">₹899</span>
+        <span class="old-price">₹1,199</span>
+        <span class="discount">25% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+     
+
+      <!-- Formal Shirts -->
+      <div class="product formal">
+        <img src="/Assets/formal1.jpg" alt="Formal Shirt 1">
+        <p>Formal Shirt</p>
+        <span class="price">₹1,099</span>
+        <span class="old-price">₹1,499</span>
+        <span class="discount">27% off</span>
+        <div class="rating">4.1 ★</div>
+      </div>
+      <div class="product formal">
+        <img src="/Assets/Formal2.jpg" alt="Formal Shirt 2">
+        <p>Formal Shirt</p>
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹1,799</span>
+        <span class="discount">28% off</span>
+        <div class="rating">4.4 ★</div>
+      </div>
+      <div class="product formal">
+        <img src="/Assets/formal3.jpg" alt="Formal Shirt 2">
+        <p>Formal Shirt</p>
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹1,799</span>
+        <span class="discount">28% off</span>
+        <div class="rating">4.4 ★</div>
+      </div>
+      <div class="product formal">
+        <img src="Assets/Formal4.jpg" alt="Formal Shirt 2">
+        <p>Formal Shirt</p>
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹1,799</span>
+        <span class="discount">28% off</span>
+        <div class="rating">4.4 ★</div>
+      </div>
+
+      <!-- Jeans -->
+      <div class="product jeans">
+        <img src="/Assets/jean1.jpg" alt="Jeans 1">
+        <p>Denim Jeans</p>
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹1,799</span>
+        <span class="discount">28% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product jeans">
+        <img src="/Assets/jean2.jpg" alt="Jeans 1">
+        <p>Denim Jeans</p>
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹1,799</span>
+        <span class="discount">28% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product jeans">
+        <img src="/Assets/jean3.jpg" alt="Jeans 1">
+        <p>Denim Jeans</p>
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹1,799</span>
+        <span class="discount">28% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+
+      <!-- Chinos -->
+      <div class="product chinos">
+        <img src="/Assets/chino1.jpg" alt="Chinos 1">
+        <p>Chinos</p>
+        <span class="price">₹1,099</span>
+        <span class="old-price">₹1,499</span>
+        <span class="discount">27% off</span>
+        <div class="rating">4.2 ★</div>
+      </div>
+      <div class="product chinos">
+        <img src="/Assets/chino2.jpg" alt="Chinos 1">
+        <p>Chinos</p>
+        <span class="price">₹1,099</span>
+        <span class="old-price">₹1,499</span>
+        <span class="discount">27% off</span>
+        <div class="rating">4.2 ★</div>
+      </div>
+      <div class="product chinos">
+        <img src="/Assets/chino3.jpg" alt="Chinos 1">
+        <p>Chinos</p>
+        <span class="price">₹1,099</span>
+        <span class="old-price">₹1,499</span>
+        <span class="discount">27% off</span>
+        <div class="rating">4.2 ★</div>
+      </div>
+
+      <!-- Sports Shoes -->
+      <div class="product sports">
+        <img src="/Assets/sports1.jpg" alt="Sports Shoe 1">
+        <p>Running Shoes</p>
+        <span class="price">₹2,499</span>
+        <span class="old-price">₹3,499</span>
+        <span class="discount">29% off</span>
+        <div class="rating">4.2 ★</div>
+      </div>
+      <div class="product sports">
+        <img src="/Assets/sports2.jpg" alt="Sports Shoe 1">
+        <p>Running Shoes</p>
+        <span class="price">₹2,499</span>
+        <span class="old-price">₹3,499</span>
+        <span class="discount">29% off</span>
+        <div class="rating">4.2 ★</div>
+      </div>
+      <div class="product sports">
+        <img src="/Assets/sports3.jpg" alt="Sports Shoe 1">
+        <p>Running Shoes</p>
+        <span class="price">₹2,499</span>
+        <span class="old-price">₹3,499</span>
+        <span class="discount">29% off</span>
+        <div class="rating">4.2 ★</div>
+      </div>
+
+      <!-- Casual Shoes -->
+      <div class="product casualshoes">
+        <img src="/Assets/css1.jpg" alt="Casual Shoe 1">
+        <p>Casual Shoes</p>
+        <span class="price">₹1,999</span>
+        <span class="old-price">₹2,799</span>
+        <span class="discount">28% off</span>
+        <div class="rating">4.3 ★</div>
+      </div>
+      <div class="product casualshoes">
+        <img src="/Assets/css2.jpg" alt="Casual Shoe 1">
+        <p>Casual Shoes</p>
+        <span class="price">₹1,999</span>
+        <span class="old-price">₹2,799</span>
+        <span class="discount">28% off</span>
+        <div class="rating">4.3 ★</div>
+      </div>
+      <div class="product casualshoes">
+        <img src="/Assets/css3.jpg" alt="Casual Shoe 1">
+        <p>Casual Shoes</p>
+        <span class="price">₹1,999</span>
+        <span class="old-price">₹2,799</span>
+        <span class="discount">28% off</span>
+        <div class="rating">4.3 ★</div>
+      </div>
+
+      <!-- T-Shirts -->
+      <div class="product tshirts">
+        <img src="/Assets/tshirt1.jpg" alt="T-Shirt 1">
+        <p>Graphic T-Shirt</p>
+        <span class="price">₹699</span>
+        <span class="old-price">₹899</span>
+        <span class="discount">22% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+       <div class="product tshirts">
+        <img src="/Assets/tshirt2.jpg" alt="T-Shirt 1">
+        <p>Graphic T-Shirt</p>
+        <span class="price">₹699</span>
+        <span class="old-price">₹899</span>
+        <span class="discount">22% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+       <div class="product tshirts">
+        <img src="/Assets/tshirt3.jpg" alt="T-Shirt 1">
+        <p>Graphic T-Shirt</p>
+        <span class="price">₹699</span>
+        <span class="old-price">₹899</span>
+        <span class="discount">22% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+
+      <!-- Trousers -->
+<div class="product trousers">
+  <img src="/Assets/shorts1.jpg" alt="Trouser 1">
+  <p>Classic Trouser</p>
+  <span class="price">₹1,199</span>
+  <span class="old-price">₹1,499</span>
+  <span class="discount">20% off</span>
+  <div class="rating">4.2 ★</div>
+</div>
+
+<div class="product trousers">
+  <img src="/Assets/shorts2.jpg" alt="Trouser 2">
+  <p>Formal Trouser</p>
+  <span class="price">₹1,399</span>
+  <span class="old-price">₹1,799</span>
+  <span class="discount">22% off</span>
+  <div class="rating">4.4 ★</div>
+</div>
+
+<div class="product trousers">
+  <img src="/Assets/shorts3.jpg" alt="Trouser 3">
+  <p>Slim Fit Trouser</p>
+  <span class="price">₹999</span>
+  <span class="old-price">₹1,299</span>
+  <span class="discount">23% off</span>
+  <div class="rating">4.3 ★</div>
+</div>
+     
+      <!-- Inners -->
+      <div class="product inners">
+        <img src="/Assets/inner1.jpg" alt="Innerwear">
+        <p>Innerwear Pack</p>
+        <span class="price">₹499</span>
+        <span class="old-price">₹699</span>
+        <span class="discount">29% off</span>
+        <div class="rating">4.0 ★</div>
+      </div>
+       <div class="product inners">
+        <img src="/Assets/inner2.jpg" alt="Innerwear">
+        <p>Innerwear Pack</p>
+        <span class="price">₹499</span>
+        <span class="old-price">₹699</span>
+        <span class="discount">29% off</span>
+        <div class="rating">4.0 ★</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function filterProducts(category) {
+      let products = document.querySelectorAll('.product');
+      products.forEach(product => {
+        if (product.classList.contains(category)) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    }
+    function showAll() {
+      let products = document.querySelectorAll('.product');
+      products.forEach(product => product.style.display = "block");
+    }
+  </script>
+
+</body>
+</html>

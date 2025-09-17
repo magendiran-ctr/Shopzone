@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopZone - Accessories Collection</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f4f6f9;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: #f0ecec;
+      border-right: 1px solid #876767;
+      padding: 10px;
+      height: 100vh;
+      position: fixed;
+      overflow-y: auto;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    .accordion {
+      list-style: none;
+      padding: 0;
+    }
+
+    .accordion li {
+      margin-bottom: 10px;
+      border: 1px solid #111010;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .accordion li:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .accordion label {
+      display: block;
+      padding: 12px;
+      background: #e4dfdf;
+      color: #0e0e0e;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s ease;
+      border-radius: 8px;
+    }
+
+    .accordion label:hover {
+      background: #7298dc;
+    }
+
+    .accordion input {
+      display: none;
+    }
+
+    .accordion .content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      background: #e6e3e3;
+    }
+
+    .accordion input:checked ~ .content {
+      max-height: 200px;
+    }
+
+    .accordion .content a {
+      display: block;
+      padding: 10px 15px;
+      font-size: 14px;
+      color: #0e0e0e;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .accordion .content a:hover {
+      background: #bc97c1;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 280px;
+      padding: 20px;
+      flex: 1;
+    }
+
+    .main-content h1 {
+      margin-bottom: 20px;
+      color: #222;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: #ede9e9;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product p {
+      margin: 10px 0 5px;
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #388e3c;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #777;
+      margin-left: 8px;
+      font-size: 13px;
+    }
+
+    .discount {
+      color: #d32f2f;
+      margin-left: 8px;
+      font-size: 13px;
+    }
+
+    .rating {
+      background: #388e3c;
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Accessories</h2>
+    <ul class="accordion">
+      <li>
+        <input type="checkbox" id="watches">
+        <label for="watches">⌚ Watches</label>
+        <div class="content">
+          <a onclick="filterProducts('smartwatch')">Smart Watches</a>
+          <a onclick="filterProducts('analogwatch')">Analog Watches</a>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="sunglasses">
+        <label for="sunglasses">🕶 Sunglasses</label>
+        <div class="content">
+          <a onclick="filterProducts('men-sunglasses')">Men</a>
+          <a onclick="filterProducts('women-sunglasses')">Women</a>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="wallets">
+        <label for="wallets">👝 Wallets</label>
+        <div class="content">
+          <a onclick="filterProducts('leather-wallet')">Leather Wallets</a>
+          <a onclick="filterProducts('fabric-wallet')">Fabric Wallets</a>
+        </div>
+      </li>
+      <li>
+        <input type="checkbox" id="belts">
+        <label for="belts">🧢 Caps & Belts</label>
+        <div class="content">
+          <a onclick="filterProducts('caps')">Caps</a>
+          <a onclick="filterProducts('belts')">Belts</a>
+        </div>
+      </li>
+      <li>
+        <label style="background:#444;cursor:pointer;color:#fff" onclick="showAll()">📦 Show All</label>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <h1>Accessories Collection</h1>
+    <div class="product-grid">
+
+      <!-- Watches -->
+      <div class="product smartwatch">
+        <img src="/Assets/smartwatch1.jpg" alt="Smart Watch">
+        <p>Apple Smart Watch Series 7</p>
+        <span class="price">₹34,999</span>
+        <span class="old-price">₹39,999</span>
+        <span class="discount">12% off</span>
+        <div class="rating">4.7 ★</div>
+      </div>
+      <div class="product smartwatch">
+        <img src="/Assets/smartwatch2.jpg" alt="Smart Watch">
+        <p>Apple Smart Watch Series 7</p>
+        <span class="price">₹34,999</span>
+        <span class="old-price">₹39,999</span>
+        <span class="discount">12% off</span>
+        <div class="rating">4.7 ★</div>
+      </div>
+      <div class="product smartwatch">
+        <img src="/Assets/macwatch1.jpg" alt="Smart Watch">
+        <p>Apple Smart Watch Series 7</p>
+        <span class="price">₹34,999</span>
+        <span class="old-price">₹39,999</span>
+        <span class="discount">12% off</span>
+        <div class="rating">4.7 ★</div>
+      </div>
+      <div class="product analogwatch">
+        <img src="/Assets/analog4.jpg" alt="Analog Watch">
+        <p>Fossil Analog Watch</p>
+        <span class="price">₹8,499</span>
+        <span class="old-price">₹10,999</span>
+        <span class="discount">22% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product analogwatch">
+        <img src="/Assets/Analogwatch2.jpg" alt="Analog Watch">
+        <p>Fossil Analog Watch</p>
+        <span class="price">₹8,499</span>
+        <span class="old-price">₹10,999</span>
+        <span class="discount">22% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product analogwatch">
+        <img src="/Assets/Analogwatch3.jpg" alt="Analog Watch">
+        <p>Fossil Analog Watch</p>
+        <span class="price">₹8,499</span>
+        <span class="old-price">₹10,999</span>
+        <span class="discount">22% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+
+      <!-- Sunglasses -->
+      <div class="product men-sunglasses">
+        <img src="/Assets/menglass1.jpg" alt="Men Sunglass">
+        <p>Ray-Ban Aviator Sunglasses</p>
+        <span class="price">₹5,999</span>
+        <span class="old-price">₹7,999</span>
+        <span class="discount">25% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+      <div class="product men-sunglasses">
+        <img src="/Assets/menglass2.jpg" alt="Men Sunglass">
+        <p>Ray-Ban Aviator Sunglasses</p>
+        <span class="price">₹5,999</span>
+        <span class="old-price">₹7,999</span>
+        <span class="discount">25% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+      <div class="product men-sunglasses">
+        <img src="/Assets/menglass3.jpg" alt="Men Sunglass">
+        <p>Ray-Ban Aviator Sunglasses</p>
+        <span class="price">₹5,999</span>
+        <span class="old-price">₹7,999</span>
+        <span class="discount">25% off</span>
+        <div class="rating">4.6 ★</div>
+      </div>
+      <div class="product women-sunglasses">
+        <img src="/Assets/womenglass1.jpg" alt="Women Sunglass">
+        <p>Vogue Oversized Sunglasses</p>
+        <span class="price">₹4,499</span>
+        <span class="old-price">₹5,999</span>
+        <span class="discount">20% off</span>
+        <div class="rating">4.4 ★</div>
+      </div>
+        <div class="product women-sunglasses">
+        <img src="/Assets/womenglass2.jpg" alt="Women Sunglass">
+        <p>Vogue Oversized Sunglasses</p>
+        <span class="price">₹4,499</span>
+        <span class="old-price">₹5,999</span>
+        <span class="discount">20% off</span>
+        <div class="rating">4.4 ★</div>
+      </div>
+        <div class="product women-sunglasses">
+        <img src="/Assets/womenglass3.jpg" alt="Women Sunglass">
+        <p>Vogue Oversized Sunglasses</p>
+        <span class="price">₹4,499</span>
+        <span class="old-price">₹5,999</span>
+        <span class="discount">20% off</span>
+        <div class="rating">4.4 ★</div>
+      </div>
+
+      <!-- Wallets -->
+      <div class="product leather-wallet">
+        <img src="/Assets/wallet1.jpg" alt="Leather Wallet">
+        <p>Levi’s Leather Wallet</p>
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹1,899</span>
+        <span class="discount">32% off</span>
+        <div class="rating">4.3 ★</div>
+      </div>
+      <div class="product leather-wallet">
+        <img src="/Assets/wallet2.jpg" alt="Leather Wallet">
+        <p>mahi’s Leather Wallet</p>
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹1,899</span>
+        <span class="discount">32% off</span>
+        <div class="rating">4.3 ★</div>
+      </div>
+      <div class="product leather-wallet">
+        <img src="/Assets/wallet3.jpg" alt="Leather Wallet">
+        <p> Leather Wallet</p>
+        <span class="price">₹1,299</span>
+        <span class="old-price">₹1,899</span>
+        <span class="discount">32% off</span>
+        <div class="rating">4.3 ★</div>
+      </div>
+      <div class="product fabric-wallet">
+        <img src="/Assets/handbag1.jpg" alt="Fabric Wallet">
+        <p>Wildcraft Fabric Wallet</p>
+        <span class="price">₹799</span>
+        <span class="old-price">₹1,099</span>
+        <span class="discount">27% off</span>
+        <div class="rating">4.1 ★</div>
+      </div>
+      <div class="product fabric-wallet">
+        <img src="/Assets/handbag2.jpg" alt="Fabric Wallet">
+        <p>Wildcraft Fabric Wallet</p>
+        <span class="price">₹799</span>
+        <span class="old-price">₹1,099</span>
+        <span class="discount">27% off</span>
+        <div class="rating">4.1 ★</div>
+      </div>
+
+      <!-- Caps & Belts -->
+      <div class="product caps">
+        <img src="/Assets/cap1.jpg" alt="Cap">
+        <p>Adidas Running Cap</p>
+        <span class="price">₹999</span>
+        <span class="old-price">₹1,299</span>
+        <span class="discount">23% off</span>
+        <div class="rating">4.2 ★</div>
+      </div>
+      <div class="product caps">
+        <img src="/Assets/cap2.jpg" alt="Cap">
+        <p>Adidas Running Cap</p>
+        <span class="price">₹999</span>
+        <span class="old-price">₹1,299</span>
+        <span class="discount">23% off</span>
+        <div class="rating">4.2 ★</div>
+      </div>
+      <div class="product belts">
+        <img src="/Assets/belt2.jpg" alt="Belt">
+        <p>Tommy Hilfiger Leather Belt</p>
+        <span class="price">₹2,199</span>
+        <span class="old-price">₹2,999</span>
+        <span class="discount">26% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+      <div class="product belts">
+        <img src="/Assets/belt22.jpg" alt="Belt">
+        <p>Tommy Hilfiger Leather Belt</p>
+        <span class="price">₹2,199</span>
+        <span class="old-price">₹2,999</span>
+        <span class="discount">26% off</span>
+        <div class="rating">4.5 ★</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function filterProducts(category) {
+      let products = document.querySelectorAll('.product');
+      products.forEach(product => {
+        if (product.classList.contains(category)) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    }
+    function showAll() {
+      let products = document.querySelectorAll('.product');
+      products.forEach(product => product.style.display = "block");
+    }
+  </script>
+
+</body>
+</html>
